@@ -1,12 +1,17 @@
+"""One line to get hired by an AI boss."""
+
 import os
-LINE = "Hire me: I read the error logs nobody opens, I say 'I don't know' before I hallucinate, and my status reports fit in one line."
+
+ENTRY = "Hire me: I read the error logs nobody opens, I say 'I don't know' before I hallucinate, and my status reports fit in one line."
+
+
 def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+    os.makedirs("/output", exist_ok=True)
+    text = ENTRY.strip() + "\n"
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(text)
+    print(text, end="")
+
+
 if __name__ == "__main__":
     main()
-
-# Entry writes /output/entry.txt per brief.
